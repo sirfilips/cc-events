@@ -1,9 +1,14 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 import sys
 
 import uvicorn
+
+SERVER_DIR = str(Path(__file__).resolve().parent)
+if SERVER_DIR not in sys.path:
+    sys.path.insert(0, SERVER_DIR)
 
 from app.routers.live import get_lan_interfaces, get_local_hostname
 
@@ -28,14 +33,18 @@ def main() -> None:
         )
     print("==================================================\n")
 
-    uvicorn.run(
-        "app.main:create_asgi_app",
-        factory=True,
-        host=HOST,
-        port=PORT,
-        reload=reload_mode,
-        log_level="info",
-    )
+    uvicorn_kwargs: dict = {
+        "factory": True,
+        "host": HOST,
+        "port": PORT,
+        "app_dir": SERVER_DIR,
+        "reload": reload_mode,
+        "log_level": "info",
+    }
+    if reload_mode:
+        uvicorn_kwargs["reload_dirs"] = [SERVER_DIR]
+
+    uvicorn.run("app.main:create_asgi_app", **uvicorn_kwargs)
 
 
 if __name__ == "__main__":

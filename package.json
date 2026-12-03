@@ -4,17 +4,13 @@
   "private": true,
   "description": "Gestionale LAN offline per sala giochi (Warhammer + Elo & Magic: The Gathering)",
   "workspaces": [
-    "server",
     "client"
   ],
   "scripts": {
-    "dev": "concurrently -n SERVER,CLIENT -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
-    "dev:py": "concurrently -n PYTHON,CLIENT -c green,magenta \"server_py\\\\.venv\\\\Scripts\\\\python.exe server_py/run.py --reload\" \"npm run dev -w client\"",
-    "build": "npm run build -w server && npm run build -w client",
-    "start": "npm run start -w server",
-    "start:py": "server_py\\.venv\\Scripts\\python.exe server_py/run.py",
-    "test:logic": "npx tsx server/src/tests/verify-logic.ts",
-    "test:py": "server_py\\.venv\\Scripts\\python.exe -m pytest server_py/tests -v"
+    "dev": "concurrently -n SERVER,CLIENT -c green,magenta \"server\\\\.venv\\\\Scripts\\\\python.exe server/run.py --reload\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "server\\.venv\\Scripts\\python.exe server/run.py",
+    "test": "server\\.venv\\Scripts\\python.exe -m pytest server/tests -v"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

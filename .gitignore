@@ -3,11 +3,10 @@ node_modules/
 **/node_modules/
 .venv/
 venv/
-server_py/.venv/
+server/.venv/
 
 # Build Outputs
 dist/
-server/dist/
 client/dist/
 *.tsbuildinfo
 
@@ -19,7 +18,6 @@ client/dist/
 *.sqlite
 *.sqlite3
 server/club.db*
-server_py/club.db*
 
 # Python Caches & Test Artifacts
 **/__pycache__/
