@@ -1,0 +1,42 @@
+# Dependencies & Virtual Environments
+node_modules/
+**/node_modules/
+.venv/
+venv/
+server_py/.venv/
+
+# Build Outputs
+dist/
+server/dist/
+client/dist/
+*.tsbuildinfo
+
+# SQLite Databases & Journals
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+server/club.db*
+server_py/club.db*
+
+# Python Caches & Test Artifacts
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & Logs
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
