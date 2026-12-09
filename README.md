@@ -54,6 +54,21 @@ npm test
 ```
 Esegue tutta la suite `pytest` in `server/tests` (algoritmi Elo MoV, Swiss backtracking, tiebreaker MTG, timer con overtime e API REST + statici PWA).
 
+## Creazione Eseguibile e Installer Windows (`.exe`)
+
+Per distribuire CC-Events su un PC del club senza dover installare Python o Node.js:
+
+```powershell
+npm run build:exe
+```
+
+Lo script [build-installer.ps1](packaging/build-installer.ps1):
+1. Compila il frontend (`npm run build`).
+2. Impacchetta server Python + frontend + icona in `packaging/dist/CC-Events/CC-Events.exe` tramite **PyInstaller**.
+3. Se **Inno Setup 6** è installato, genera l'installer completo `packaging/output/CC-Events-Setup.exe` con icona sul Desktop e nel Menu Start.
+
+All'avvio da icona, `CC-Events.exe` apre la finestra terminale con i log LAN in tempo reale, lancia automaticamente la Dashboard nel browser e salva il database in `%APPDATA%\CC-Events\club.db` (così aggiornamenti o reinstallazioni non cancellano giocatori, Elo o tornei).
+
 ## Connessione Tablet, Telefoni e Proiettori in Rete Locale
 
 1. All'avvio, il terminale stampa automaticamente tutti gli indirizzi LAN rilevati (con nome scheda di rete), l'indirizzo mDNS `.local` e in tempo reale i dispositivi connessi.

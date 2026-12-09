@@ -8,6 +8,9 @@ server/.venv/
 # Build Outputs
 dist/
 client/dist/
+packaging/build/
+packaging/dist/
+packaging/output/
 *.tsbuildinfo
 
 # SQLite Databases & Journals

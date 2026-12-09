@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "concurrently -n SERVER,CLIENT -c green,magenta \"server\\\\.venv\\\\Scripts\\\\python.exe server/run.py --reload\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
+    "build:exe": "powershell -ExecutionPolicy Bypass -File packaging/build-installer.ps1",
     "start": "server\\.venv\\Scripts\\python.exe server/run.py",
     "test": "server\\.venv\\Scripts\\python.exe -m pytest server/tests -v"
   },

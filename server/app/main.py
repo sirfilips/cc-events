@@ -4,6 +4,7 @@ import asyncio
 from contextlib import asynccontextmanager
 import mimetypes
 from pathlib import Path
+import sys
 
 import socketio
 from fastapi import FastAPI, HTTPException, Request
@@ -217,7 +218,15 @@ def create_app(
     )
 
     # Serve built client static files when available (single-port production mode)
-    client_dist_dir = Path(__file__).resolve().parent.parent.parent / "client" / "dist"
+    if getattr(sys, "frozen", False):
+        frozen_root = Path(
+            getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent)
+        )
+        client_dist_dir = frozen_root / "client_dist"
+    else:
+        client_dist_dir = (
+            Path(__file__).resolve().parent.parent.parent / "client" / "dist"
+        )
     client_index = client_dist_dir / "index.html"
     if client_index.is_file():
         assets_dir = client_dist_dir / "assets"

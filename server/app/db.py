@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import sys
 import threading
 from contextlib import contextmanager
 from pathlib import Path
@@ -18,6 +19,9 @@ def resolve_db_path(db_path: str | Path | None = None) -> Path:
     env_path = os.environ.get("DB_PATH")
     if env_path:
         return Path(env_path)
+    if getattr(sys, "frozen", False):
+        base_dir = Path(os.environ.get("APPDATA") or Path.home()) / "CC-Events"
+        return base_dir / "club.db"
     return DEFAULT_DB_PATH
 
 
